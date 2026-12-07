@@ -89,7 +89,7 @@ def test_create_requires_csrf_and_cannot_create_privileged_account(setup):
     assert o['client'].post(path,json=body).status_code==403
     assert o['client'].post(path,json=body,headers={'X-CSRF-Token':token(o['admin']),'Origin':'https://evil.example.com'}).status_code==403
     assert post(o,path,{**body,'role':'admin'}).status_code==422
-    assert post(o,path,{**body,'password':'weak'}).status_code==422
+    assert post(o,path,{**body,'password':'Test123'}).status_code==422
     assert o['worker'].user_id is None
 
 
