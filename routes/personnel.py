@@ -317,7 +317,7 @@ def link(ident: int, data: LinkAccount, request: Request, db: Session = Depends(
 
 class CreateAccount(BaseModel):
     email: EmailStr = Field(max_length=255)
-    password: str = Field(min_length=12, max_length=128)
+    password: str = Field(min_length=8, max_length=128)
     role: Literal['personale', 'caposquadra']
     language: Literal['it', 'fr'] = 'it'
 

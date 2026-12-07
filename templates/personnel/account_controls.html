@@ -30,11 +30,11 @@
           <div class="pw-fields">
             <label class="pw-full">{{ t('Tipo di accesso', 'Type d’accès') }}<select name="role"><option value="personale">{{ t('Solo spazio personale', 'Espace personnel uniquement') }}</option><option value="caposquadra">{{ t('Caposquadra', 'Chef d’équipe') }}</option></select></label>
             <label class="pw-full">{{ t('Email di accesso', 'Email de connexion') }}<input type="email" name="email" value="{{ personale.email or '' }}" maxlength="255" autocomplete="off" required></label>
-            <label>{{ t('Password iniziale', 'Mot de passe initial') }}<input type="password" name="password" minlength="12" maxlength="128" autocomplete="new-password" required></label>
-            <label>{{ t('Ripeti password', 'Confirmer le mot de passe') }}<input type="password" name="password_confirm" minlength="12" maxlength="128" autocomplete="new-password" required></label>
+            <label>{{ t('Password iniziale', 'Mot de passe initial') }}<input type="password" name="password" minlength="8" maxlength="128" autocomplete="new-password" required></label>
+            <label>{{ t('Ripeti password', 'Confirmer le mot de passe') }}<input type="password" name="password_confirm" minlength="8" maxlength="128" autocomplete="new-password" required></label>
             <label class="pw-full">{{ t('Lingua', 'Langue') }}<select name="language"><option value="it" {% if lang == 'it' %}selected{% endif %}>Italiano</option><option value="fr" {% if lang == 'fr' %}selected{% endif %}>Français</option></select></label>
           </div>
-          <p class="pw-note">{{ t('Password di almeno 12 caratteri. La mansione aziendale rimane quella indicata sopra.', 'Mot de passe d’au moins 12 caractères. Le métier reste celui indiqué ci-dessus.') }}</p>
+          <p class="pw-note">{{ t('Password di almeno 8 caratteri. La mansione aziendale rimane quella indicata sopra.', 'Mot de passe d’au moins 8 caractères. Le métier reste celui indiqué ci-dessus.') }}</p>
           <button type="submit" class="pw-primary">{{ t('Crea accesso e collega', 'Créer et lier le compte') }}</button>
         </form>
         {% if account_choices %}

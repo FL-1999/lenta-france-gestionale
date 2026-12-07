@@ -26,8 +26,8 @@ def test_account_from_personnel_and_attendance_options(live_operations):
         page=context.new_page(); errors=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.route('**/*',lambda route:route.continue_() if route.request.url.startswith(origin+'/') else route.abort())
-        def login(target,email,destination):
-            target.goto(origin+'/login');target.locator('#email').fill(email);target.locator('#password').fill(password)
+        def login(target,email,destination,login_password=password):
+            target.goto(origin+'/login');target.locator('#email').fill(email);target.locator('#password').fill(login_password)
             target.locator('#login-form button[type=submit]').click();target.wait_for_url('**'+destination)
         login(page,'admin-personnel@example.com','/manager/dashboard')
         page.goto(f'{origin}/manager/personale/{person_id}/edit')
@@ -39,7 +39,8 @@ def test_account_from_personnel_and_attendance_options(live_operations):
         form=page.locator('[data-admin-action=create]')
         form.locator('[name=email]').fill('direct-personnel@example.com')
         form.locator('[name=language]').select_option('it')
-        form.locator('[name=password]').fill(password);form.locator('[name=password_confirm]').fill(password)
+        initial_password = 'Test123!'
+        form.locator('[name=password]').fill(initial_password);form.locator('[name=password_confirm]').fill(initial_password)
         with page.expect_navigation(wait_until='domcontentloaded'):
             form.locator('[type=submit]').click()
         expect(page.locator('.pw-admin-controls')).to_contain_text('Account già collegato')
@@ -50,7 +51,7 @@ def test_account_from_personnel_and_attendance_options(live_operations):
         personal_context=browser.new_context(viewport={'width':390,'height':844})
         personal=personal_context.new_page()
         personal.route('**/*',lambda route:route.continue_() if route.request.url.startswith(origin+'/') else route.abort())
-        login(personal,'direct-personnel@example.com','/mio-spazio')
+        login(personal,'direct-personnel@example.com','/mio-spazio',initial_password)
         expect(personal.locator('h1')).to_have_text('Il mio spazio')
         expect(personal.locator('[data-tab=hours]')).to_be_visible()
         role_form=page.locator('[data-admin-action=role]')
